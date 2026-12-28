@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>La última nevada de diciembre</title>
+  <meta name="description" content="Cortometraje animado web de fantasía invernal. Dos ciudades, dos soledades, una estación y dos estrellas de cristal." />
+  <link rel="stylesheet" href="styles/main.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div id="app">
+    <!-- Portada -->
+    <div id="cover" class="cover">
+      <canvas id="cover-snow" class="cover-snow"></canvas>
+      <div class="cover-content">
+        <h1 class="title">La última nevada<br>de diciembre</h1>
+        <p class="tagline">Hay historias que todavía esperan su siguiente página</p>
+        <button id="btn-start" class="btn-start" aria-label="Comenzar la experiencia">Comenzar</button>
+      </div>
+    </div>
+
+    <!-- Escenario principal -->
+    <div id="stage" class="stage hidden">
+      <canvas id="main-canvas"></canvas>
+      <div id="subtitles" class="subtitles" aria-live="polite"></div>
+
+      <div id="controls" class="controls" role="toolbar" aria-label="Controles de reproducción">
+        <button id="btn-play" class="ctrl-btn" title="Pausar / Reanudar (Espacio)" aria-label="Pausar">
+          <span class="icon-pause">⏸</span><span class="icon-play hidden">▶</span>
+        </button>
+        <div class="progress-wrap">
+          <input type="range" id="progress" min="0" max="350" value="0" step="0.05" aria-label="Progreso" />
+          <div class="time"><span id="time-current">0:00</span> / <span id="time-total">5:50</span></div>
+        </div>
+        <button id="btn-sound" class="ctrl-btn" title="Sonido" aria-label="Activar o silenciar sonido">
+          <span class="icon-sound">🔊</span><span class="icon-mute hidden">🔇</span>
+        </button>
+        <button id="btn-restart" class="ctrl-btn" title="Reiniciar" aria-label="Reiniciar">↺</button>
+        <button id="btn-fs" class="ctrl-btn" title="Pantalla completa" aria-label="Pantalla completa">⛶</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
