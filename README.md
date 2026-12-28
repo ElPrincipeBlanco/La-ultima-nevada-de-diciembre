@@ -1,7 +1,7 @@
 # La última nevada de diciembre
 
 **Experiencia web cinematográfica de fantasía invernal y Navidad**  
-Duración aproximada: **5:50 – 6:00 minutos**  
+Duración aproximada: **5:50 minutos**  
 Idioma: Español
 
 Una historia de dos personas separadas por la distancia, unidas por cartas, dos estrellas de cristal y una antigua estación de tren donde el destino vuelve a cruzar sus caminos.
@@ -18,16 +18,16 @@ Una historia de dos personas separadas por la distancia, unidas por cartas, dos 
    cd La-ultima-nevada-de-diciembre
    ```
 
-2. Abre `index.html` en un navegador moderno (Chrome, Firefox, Edge o Safari recomendados).
+2. Abre `index.html` en un navegador moderno (Chrome, Firefox, Edge o Safari).
 
-   Para evitar posibles restricciones de módulos o CORS se recomienda servir con un servidor local:
+   Recomendado servir con un servidor local:
    ```bash
    npx serve .
    # o
    python -m http.server 8000
    ```
 
-3. Haz clic en **Comenzar**. El audio se activa únicamente tras la interacción del usuario.
+3. Haz clic en **Comenzar**.
 
 ---
 
@@ -41,14 +41,37 @@ Una historia de dos personas separadas por la distancia, unidas por cartas, dos 
 | Reiniciar            | Volver al inicio                    |
 | Pantalla completa    | Alternar modo pantalla completa     |
 
-Los controles se ocultan parcialmente durante la reproducción y reaparecen al mover el ratón o tocar la pantalla.
+Los controles se ocultan durante la reproducción y reaparecen al mover el ratón o tocar la pantalla.
 
 ---
 
-## Estructura del proyecto
+## Estado actual (28 dic 2026)
+
+### Implementado y funcional
+
+- [x] Estructura del proyecto + LICENSE + README
+- [x] Portada con nieve procedural
+- [x] Motor de timeline maestro (~350 s)
+- [x] Las **8 escenas** con fondos, siluetas de estación, ventanas, estrellas de papel y de cristal
+- [x] Sistema de **nieve en múltiples profundidades** (semilla fija, reproducible)
+- [x] **Subtítulos sincronizados** (narración + diálogos) de todo el guion
+- [x] Controles: play/pausa, seek, reinicio, sonido, pantalla completa
+- [x] Responsive básico + `prefers-reduced-motion`
+- [x] Transiciones de escena y elementos narrativos clave (estrella de papel, estrellas de cristal con grieta, estación reconocible)
+
+### Pendiente / en refinamiento
+
+- [ ] Personajes animados con continuidad visual (actualmente se sugieren mediante siluetas y composición)
+- [ ] Audio real (música instrumental + narración hablada). El sistema está preparado; se pueden colocar archivos en `assets/audio/`
+- [ ] Partículas y bloom más elaborados en momentos clave
+- [ ] Más detalle en capas de fondo (bosque, lago, ciudad)
+- [ ] Pruebas de rendimiento en dispositivos modestos
+
+---
+
+## Estructura actual
 
 ```
-La-ultima-nevada-de-diciembre/
 ├── index.html
 ├── README.md
 ├── LICENSE
@@ -56,38 +79,19 @@ La-ultima-nevada-de-diciembre/
 ├── styles/
 │   └── main.css
 ├── src/
-│   ├── main.js
-│   ├── timeline.js
-│   ├── scene-manager.js
-│   ├── camera.js
-│   ├── particles.js
-│   ├── audio-manager.js
-│   ├── subtitles.js
-│   └── scenes/
-│       ├── scene1.js … scene8.js
-├── assets/
-│   ├── audio/          (narración y música)
-│   ├── images/
-│   └── fonts/
-├── docs/
-└── tests/
+│   ├── main.js          ← motor principal
+│   ├── timeline.js      ← escenas + subtítulos
+│   └── particles.js     ← nieve y destellos
+└── assets/
+    └── audio/           ← (preparado para narración/música)
 ```
-
----
-
-## Estado actual del desarrollo
-
-El proyecto se construye de forma incremental directamente en este repositorio.
-
-- [x] Estructura base y documentación
-- [ ] Motor de timeline, partículas de nieve y sistema de subtítulos
-- [ ] Las 8 escenas con narración y diálogos sincronizados
-- [ ] Controles de reproducción y adaptación móvil
-- [ ] Audio (música temporal + preparación para narración real)
-- [ ] Refinamiento visual y continuidad de personajes/objetos
 
 ---
 
 ## Licencia
 
-MIT — ver archivo [LICENSE](LICENSE).
+MIT — ver [LICENSE](LICENSE).
+
+---
+
+**Repositorio oficial:** https://github.com/ElPrincipeBlanco/La-ultima-nevada-de-diciembre
