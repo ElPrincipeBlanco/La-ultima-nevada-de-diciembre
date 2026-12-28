@@ -1,0 +1,27 @@
+# Dependencies
+node_modules/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Local env / secrets
+.env
+.env.local
+
+# Build / temp
+dist/
+build/
+*.log
+
+# Large media (use Git LFS later if needed)
+*.mp4
+*.wav
+*.mp3
+!assets/audio/.gitkeep
